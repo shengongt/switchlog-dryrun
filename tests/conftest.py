@@ -1,8 +1,9 @@
 import pytest
 
+from switchlog import paths
+
 
 @pytest.fixture(autouse=True)
 def isolated_data_dir(tmp_path, monkeypatch):
-    monkeypatch.setenv("SWITCHLOG_DATA_DIR", str(tmp_path))
-    monkeypatch.delenv("SNAP_USER_DATA", raising=False)
+    monkeypatch.setattr(paths, "DATA_DIR", tmp_path)
     return tmp_path

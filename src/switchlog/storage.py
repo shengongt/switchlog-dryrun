@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .models import Snapshot
-from .paths import db_path
+from .paths import default_db_path
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS snapshots (
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS snapshots (
 """
 
 def connect(path: Path | None = None) -> sqlite3.Connection:
-    conn = sqlite3.connect(path or db_path())
+    conn = sqlite3.connect(path or default_db_path())
     conn.row_factory = sqlite3.Row
     conn.execute(SCHEMA)
     return conn

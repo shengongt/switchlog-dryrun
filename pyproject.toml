@@ -9,9 +9,9 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [{ name = "Recorder" }]
-dependencies = ["platformdirs>=4"]
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "build"]
+dev = ["pytest", "ruff", "build", "httpx"]
 [project.scripts]
 switchlog = "switchlog.cli:main"
 switchlog-gui = "switchlog.gui:main"
