@@ -1,0 +1,35 @@
+name: switchlog
+base: ubuntu@24.04
+version: "0.2.0rc5"
+summary: switchlog sync API in an OCI image
+description: Runs the switchlog FastAPI sync API under Pebble, with data in a mounted volume.
+platforms:
+  amd64:
+run-user: _daemon_
+
+parts:
+  switchlog:
+    plugin: python
+    source: .
+    stage-packages: [python3-venv]
+    override-prime: |
+      craftctl default
+      rm -f lib64
+      mkdir -p var/lib/switchlog
+      chown 584792:584792 var/lib/switchlog
+
+services:
+  api:
+    override: replace
+    command: uvicorn switchlog.api:app --host 0.0.0.0 --port 8000
+    startup: enabled
+    environment:
+      SWITCHLOG_DATA_DIR: /var/lib/switchlog
+
+checks:
+  api-up:
+    override: replace
+    level: alive
+    period: 10s
+    http:
+      url: http://localhost:8000/health

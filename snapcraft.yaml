@@ -1,0 +1,22 @@
+name: switchlog
+base: core24
+version: "0.2.0rc5"
+summary: Save and resume context snapshots
+description: Save what you were doing before switching tasks, and resume later.
+grade: devel
+confinement: strict
+
+parts:
+  switchlog:
+    plugin: python
+    source: .
+    build-environment:
+      - PYTHONPATH: ""
+    stage-packages: [python3-venv, python3-tk]
+
+apps:
+  switchlog:
+    command: bin/switchlog
+  gui:
+    command: bin/switchlog-gui
+    extensions: [gnome]
